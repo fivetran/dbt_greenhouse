@@ -1,5 +1,5 @@
 name: 'greenhouse'
-version: '1.7.0'
+version: '1.8.0'
 config-version: 2
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 
@@ -55,4 +55,4 @@ models:
       +materialized: table
       +schema: stg_greenhouse
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
